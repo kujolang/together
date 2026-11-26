@@ -1,5 +1,7 @@
 # Together Implementation Report
 
+This report records the original release qualification. Current branch behavior is described in the README and changelog.
+
 ## Executive Summary
 
 Initial Kujo Together package for the documented Together REST API, with a provider-qualified native client and pure AI SDK driver.

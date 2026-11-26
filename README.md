@@ -4,7 +4,7 @@
 [![License](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 [![built with Kujo](https://img.shields.io/badge/built%20with-Kujo-white.svg)](https://github.com/kujolang/kujo)
 
-Together AI chat and native model services for Kujo.
+Together AI chat and native model services for Kujo. The current branch requires Kujo 1.4.0 or newer.
 
 ## Install
 
@@ -39,15 +39,15 @@ print(result["data"]["choices"][0]["message"]["content"])
 
 ## Native API
 
-The native layer preserves Together chat responses, tools, reasoning, vision, model metadata, and native embeddings. Images, audio, video, fine-tuning, files, and batch workflows remain provider-owned.
+The native layer preserves Together chat responses, tools, reasoning, vision, model metadata, and native embeddings. `client_models` returns the transport Result with the HTTP status and model-list body. `parse_stream` returns the parsed events and a `complete` flag when the provider sends the terminal marker. Images, audio, video, fine-tuning, files, and batch workflows remain provider-owned.
 
 ## AI SDK integration
 
-`together_provider({"model": "meta-llama/Llama-3.3-70B-Instruct-Turbo"})` supplies normalized chat and streaming semantics through the compatible driver.
+`together_provider({"model": "meta-llama/Llama-3.3-70B-Instruct-Turbo"})` supplies normalized chat and streaming semantics through the compatible driver. Reasoning metadata is available in the raw response, and the driver assembles streamed tool arguments by call index.
 
 ## Authentication and security
 
-Set `TOGETHER_API_KEY`. Remote endpoints require HTTPS; credentials are redacted and never committed to fixtures.
+Set `TOGETHER_API_KEY`. The native client defaults to `https://api.together.ai/v1`, requires HTTPS for overrides, and does not follow redirects. It caps responses at 8 MiB and redacts the configured credential before returning response details.
 
 ## Testing and documentation
 
@@ -56,4 +56,4 @@ bash scripts/release_quality_gate.sh
 bash scripts/verify_installed_package.sh
 ```
 
-The default gate is deterministic and offline. See [docs/](docs/) for implementation and Contract v1 evidence.
+The default test gate runs on offline fixtures. The installed-package check fetches the public tag and its pinned dependency. See [docs/](docs/) for implementation and Contract v1 evidence.
