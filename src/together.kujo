@@ -182,8 +182,7 @@ func parse_stream_impl(chunks, body) {
 
     blocks := split(combined,"\n\n")
     if len(blocks) > 65536 { return failed }
-    events := range(0,len(blocks))
-    count := 0
+    events := []
     complete := false
     for block in blocks {
         data := ""
@@ -201,10 +200,9 @@ func parse_stream_impl(chunks, body) {
         if data == "[DONE]" { complete = true; continue }
         event := decode_json(data)
         if type(event) != "dict" { return failed }
-        events[count] = event
-        count = count + 1
+        events = push(events,event)
     }
-    return {"ok":true,"events":slice(events,0,count),"complete":complete}
+    return {"ok":true,"events":events,"complete":complete}
 }
 
 func chat_impl(client, options) {
